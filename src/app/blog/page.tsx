@@ -5,12 +5,16 @@ import { getAllBlogPosts } from "@/content/blog";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Engineering Notes & Technical Writing — Gowtham V",
+  title: "Engineering Notes & Technical Writing",
   description:
     "Deep dives, systems explorations, hardware teardowns, and development lessons by Gowtham V.",
+  alternates: {
+    canonical: "/blog",
+  },
   openGraph: {
-    title: "Engineering Notes & Technical Writing — Gowtham V",
+    title: "Engineering Notes & Technical Writing | Gowtham V",
     description: "Systems, Hardware, AI, and Architecture articles by Gowtham V.",
+    url: "/blog",
   },
 };
 

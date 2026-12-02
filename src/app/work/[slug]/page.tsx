@@ -22,12 +22,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return { title: "Project Not Found" };
 
   return {
-    title: `${project.title} — Case Study | Gowtham V`,
+    title: `${project.title} — Case Study`,
     description: project.shortDescription,
+    alternates: {
+      canonical: `/work/${slug}`,
+    },
     openGraph: {
-      title: `${project.title} — Gowtham V`,
+      title: `${project.title} — Case Study | Gowtham V`,
       description: project.shortDescription,
       type: "article",
+      url: `/work/${slug}`,
     },
   };
 }

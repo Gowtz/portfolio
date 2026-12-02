@@ -4,6 +4,8 @@ import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/footer/Footer";
 import { CustomCursor } from "@/components/cursor/CustomCursor";
 import { SmoothScrollProvider } from "@/lib/animations/SmoothScrollProvider";
+import { SITE_URL } from "@/lib/site";
+import { profile } from "@/content/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,7 +35,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gowthamv.dev"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Gowtham V — Software & AI Engineer & Builder",
     template: "%s | Gowtham V",
@@ -55,12 +60,12 @@ export const metadata: Metadata = {
     "Sim Racing",
     "AI Agents",
   ],
-  authors: [{ name: "Gowtham V", url: "https://gowthamv.dev" }],
-  creator: "Gowtham V",
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://gowthamv.dev",
+    url: SITE_URL,
     siteName: "Gowtham V Portfolio",
     title: "Gowtham V — Software & AI Engineer & Builder",
     description:
@@ -71,12 +76,39 @@ export const metadata: Metadata = {
     title: "Gowtham V — Software & AI Engineer & Builder",
     description:
       "Building web, mobile, AI & hardware projects. Concept → development → deployment.",
-    creator: "@gowtz",
+    creator: "@GowthamVijay162",
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: profile.name,
+      jobTitle: profile.role,
+      url: SITE_URL,
+      email: `mailto:${profile.email}`,
+      sameAs: [
+        profile.social.github,
+        profile.social.linkedin,
+        ...(profile.social.twitter ? [profile.social.twitter] : []),
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Gowtham V Portfolio",
+      url: SITE_URL,
+      author: {
+        "@type": "Person",
+        name: profile.name,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -90,6 +122,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#F3F2EE] text-[#111111] selection:bg-[#111111] selection:text-[#F3F2EE]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <SmoothScrollProvider>
           <CustomCursor />
           <Navbar />
