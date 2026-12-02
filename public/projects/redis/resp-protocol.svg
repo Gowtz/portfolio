@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#111111"/>
+  <defs>
+    <pattern id="grid-redis" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1F1F1F" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grid-redis)"/>
+
+  <rect x="40" y="40" width="1120" height="720" stroke="#2D2D2D" stroke-width="1"/>
+  <text x="70" y="80" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">SYSTEM: REDIS_CORE // RESP_PROTOCOL_PARSER</text>
+  <text x="1130" y="80" text-anchor="end" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">SOCKET PORT: 6379 // TCP STREAM</text>
+
+  <!-- Byte Inspector -->
+  <g transform="translate(80, 140)">
+    <text x="0" y="0" fill="#8E8D88" font-family="monospace" font-size="11">INCOMING RAW TCP BUFFER (HEX &amp; ASCII DUMP)</text>
+    <rect x="0" y="15" width="1040" height="70" stroke="#333333" fill="#161616"/>
+    
+    <!-- Byte boxes -->
+    <rect x="20" y="30" width="40" height="40" stroke="#555555" fill="#222222"/>
+    <text x="40" y="55" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="14" font-weight="bold">*</text>
+    
+    <rect x="70" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="90" y="55" text-anchor="middle" fill="#AAAAAA" font-family="monospace" font-size="14">2</text>
+
+    <rect x="120" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="140" y="55" text-anchor="middle" fill="#666666" font-family="monospace" font-size="12">\r\n</text>
+
+    <rect x="170" y="30" width="40" height="40" stroke="#555555" fill="#222222"/>
+    <text x="190" y="55" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="14" font-weight="bold">$</text>
+
+    <rect x="220" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="240" y="55" text-anchor="middle" fill="#AAAAAA" font-family="monospace" font-size="14">4</text>
+
+    <rect x="270" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="290" y="55" text-anchor="middle" fill="#666666" font-family="monospace" font-size="12">\r\n</text>
+
+    <rect x="320" y="30" width="100" height="40" stroke="#383838" fill="#1F1F1F"/>
+    <text x="370" y="55" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="14">ECHO</text>
+
+    <rect x="430" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="450" y="55" text-anchor="middle" fill="#666666" font-family="monospace" font-size="12">\r\n</text>
+
+    <rect x="480" y="30" width="40" height="40" stroke="#555555" fill="#222222"/>
+    <text x="500" y="55" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="14" font-weight="bold">$</text>
+
+    <rect x="530" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="550" y="55" text-anchor="middle" fill="#AAAAAA" font-family="monospace" font-size="14">5</text>
+
+    <rect x="580" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="600" y="55" text-anchor="middle" fill="#666666" font-family="monospace" font-size="12">\r\n</text>
+
+    <rect x="630" y="30" width="120" height="40" stroke="#383838" fill="#1F1F1F"/>
+    <text x="690" y="55" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="14">WORLD</text>
+
+    <rect x="760" y="30" width="40" height="40" stroke="#444444" fill="#1C1C1C"/>
+    <text x="780" y="55" text-anchor="middle" fill="#666666" font-family="monospace" font-size="12">\r\n</text>
+  </g>
+
+  <!-- State Machine Diagram -->
+  <g transform="translate(80, 290)">
+    <!-- Column 1: TCP Socket Event -->
+    <rect width="280" height="380" stroke="#444444" fill="#161616"/>
+    <rect x="0" y="0" width="280" height="32" fill="#222222"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">1. SOCKET EVENT LOOP</text>
+    <text x="16" y="65" fill="#AAAAAA" font-family="monospace" font-size="11">net.createServer()</text>
+    <text x="16" y="90" fill="#777777" font-family="monospace" font-size="10">event: 'data' (chunk: Buffer)</text>
+    <rect x="16" y="110" width="248" height="80" fill="#1E1E1E" stroke="#333333"/>
+    <text x="26" y="135" fill="#8E8D88" font-family="monospace" font-size="10">// Chunk Aggregation</text>
+    <text x="26" y="155" fill="#F3F2EE" font-family="monospace" font-size="10">activeBuffer = concat(</text>
+    <text x="36" y="172" fill="#F3F2EE" font-family="monospace" font-size="10">  activeBuffer, chunk)</text>
+
+    <text x="16" y="225" fill="#777777" font-family="monospace" font-size="10">Client Registry:</text>
+    <text x="16" y="245" fill="#AAAAAA" font-family="monospace" font-size="10">• socket.id: c_09214</text>
+    <text x="16" y="265" fill="#AAAAAA" font-family="monospace" font-size="10">• bufferOffset: 0</text>
+    <text x="16" y="285" fill="#AAAAAA" font-family="monospace" font-size="10">• pipelining: true</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 380 480 L 460 480" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="460,476 468,480 460,484" fill="#888888"/>
+
+  <g transform="translate(470, 290)">
+    <!-- Column 2: Parser & Dispatch -->
+    <rect width="320" height="380" stroke="#555555" fill="#181818"/>
+    <rect x="0" y="0" width="320" height="32" fill="#252525"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">2. RESP PARSER &amp; DISPATCH</text>
+    
+    <rect x="16" y="60" width="288" height="120" stroke="#383838" fill="#1E1E1E"/>
+    <text x="26" y="85" fill="#84CC16" font-family="monospace" font-size="11">COMMAND MAP</text>
+    <text x="26" y="110" fill="#AAAAAA" font-family="monospace" font-size="10">• PING → handlePing()</text>
+    <text x="26" y="130" fill="#AAAAAA" font-family="monospace" font-size="10">• ECHO → handleEcho(args)</text>
+    <text x="26" y="150" fill="#AAAAAA" font-family="monospace" font-size="10">• SET / GET → handleStore()</text>
+    <text x="26" y="170" fill="#AAAAAA" font-family="monospace" font-size="10">• EXPIRE → handleTTL()</text>
+
+    <rect x="16" y="200" width="288" height="150" stroke="#383838" fill="#1E1E1E"/>
+    <text x="26" y="225" fill="#F3F2EE" font-family="monospace" font-size="11">RESP2 ENCODED REPLY</text>
+    <text x="26" y="250" fill="#777777" font-family="monospace" font-size="10">Outgoing Bulk String:</text>
+    <text x="26" y="275" fill="#84CC16" font-family="monospace" font-size="12">"$5\r\nworld\r\n"</text>
+    <text x="26" y="310" fill="#555555" font-family="monospace" font-size="9">socket.write(formattedBuffer)</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 810 480 L 870 480" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="870,476 878,480 870,484" fill="#888888"/>
+
+  <g transform="translate(880, 290)">
+    <!-- Column 3: In-Memory Key Store -->
+    <rect width="240" height="380" stroke="#444444" fill="#161616"/>
+    <rect x="0" y="0" width="240" height="32" fill="#222222"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">3. IN-MEMORY STORE</text>
+    
+    <text x="16" y="65" fill="#777777" font-family="monospace" font-size="10">Map&lt;string, ValueRecord&gt;</text>
+    <rect x="16" y="85" width="208" height="90" stroke="#333333" fill="#1E1E1E"/>
+    <text x="26" y="110" fill="#AAAAAA" font-family="monospace" font-size="10">key: "greeting"</text>
+    <text x="26" y="130" fill="#AAAAAA" font-family="monospace" font-size="10">val: "hello"</text>
+    <text x="26" y="150" fill="#AAAAAA" font-family="monospace" font-size="10">expiresAt: 1729019283</text>
+
+    <text x="16" y="215" fill="#EAB308" font-family="monospace" font-size="11">EXPIRATION ENGINE</text>
+    <text x="16" y="240" fill="#777777" font-family="monospace" font-size="10">• Passive: check on GET</text>
+    <text x="16" y="260" fill="#777777" font-family="monospace" font-size="10">• Active: 100ms cycle scan</text>
+    <text x="16" y="280" fill="#777777" font-family="monospace" font-size="10">• Purge expired entries</text>
+  </g>
+</svg>

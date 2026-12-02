@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#111111"/>
+  <!-- Grid background -->
+  <defs>
+    <pattern id="grid-webform" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#222222" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grid-webform)"/>
+
+  <!-- Frame & Metadata -->
+  <rect x="40" y="40" width="1120" height="720" stroke="#2D2D2D" stroke-width="1"/>
+  <text x="70" y="80" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">SYSTEM: ARCH_01 // INGESTION_PIPELINE</text>
+  <text x="1130" y="80" text-anchor="end" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">STATUS: HEALTHY [SUB-50MS]</text>
+
+  <!-- Flow Boxes -->
+  <!-- 1. Client -->
+  <g transform="translate(100, 240)">
+    <rect width="200" height="320" stroke="#444444" fill="#161616" stroke-width="1.5"/>
+    <rect x="0" y="0" width="200" height="32" fill="#222222"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">CLIENT SITE</text>
+    <text x="16" y="70" fill="#8E8D88" font-family="monospace" font-size="11">JAMSTACK / SPA</text>
+    <rect x="16" y="90" width="168" height="60" stroke="#333333" fill="#1A1A1A"/>
+    <text x="24" y="115" fill="#777777" font-family="monospace" font-size="10">POST /api/submit</text>
+    <text x="24" y="132" fill="#AAAAAA" font-family="monospace" font-size="10">x-api-key: wf_live_***</text>
+    <text x="16" y="200" fill="#666666" font-family="monospace" font-size="10">CORS Handshake ✓</text>
+    <text x="16" y="220" fill="#666666" font-family="monospace" font-size="10">Honeypot Hidden Input</text>
+    <circle cx="16" cy="270" r="4" fill="#444444"/>
+    <text x="28" y="274" fill="#777777" font-family="monospace" font-size="10">Zero Cold Start</text>
+  </g>
+
+  <!-- Flow Arrow 1 -->
+  <path d="M 300 400 L 420 400" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <polygon points="420,396 428,400 420,404" fill="#888888"/>
+  <text x="360" y="385" text-anchor="middle" fill="#888888" font-family="monospace" font-size="10">HTTPS PAYLOAD</text>
+
+  <!-- 2. Gateway / Edge -->
+  <g transform="translate(430, 200)">
+    <rect width="260" height="400" stroke="#555555" fill="#181818" stroke-width="1.5"/>
+    <rect x="0" y="0" width="260" height="32" fill="#252525"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">API GATEWAY &amp; RATELIMIT</text>
+    
+    <!-- Redis Token Bucket -->
+    <rect x="16" y="60" width="228" height="80" stroke="#383838" fill="#1E1E1E"/>
+    <text x="28" y="85" fill="#F3F2EE" font-family="monospace" font-size="11">REDIS RATE LIMITER</text>
+    <text x="28" y="105" fill="#777777" font-family="monospace" font-size="10">Sliding Window Token Bucket</text>
+    <text x="28" y="122" fill="#555555" font-family="monospace" font-size="9">Quota: 60 req/min/key</text>
+
+    <!-- Schema Validation -->
+    <rect x="16" y="160" width="228" height="70" stroke="#383838" fill="#1E1E1E"/>
+    <text x="28" y="185" fill="#F3F2EE" font-family="monospace" font-size="11">SCHEMA VALIDATION</text>
+    <text x="28" y="205" fill="#777777" font-family="monospace" font-size="10">Zod Strict Type Checking</text>
+
+    <!-- Persistence Trigger -->
+    <rect x="16" y="250" width="228" height="120" stroke="#383838" fill="#1E1E1E"/>
+    <text x="28" y="275" fill="#F3F2EE" font-family="monospace" font-size="11">EVENT EMITTER</text>
+    <text x="28" y="295" fill="#777777" font-family="monospace" font-size="10">1. Instant 200 OK to Client</text>
+    <text x="28" y="315" fill="#777777" font-family="monospace" font-size="10">2. Async DB Write</text>
+    <text x="28" y="335" fill="#777777" font-family="monospace" font-size="10">3. Queue Worker Job</text>
+  </g>
+
+  <!-- Flow Arrow 2 -->
+  <path d="M 690 350 L 800 300" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="800,296 808,300 800,304" fill="#888888"/>
+  <path d="M 690 450 L 800 500" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="800,496 808,500 800,504" fill="#888888"/>
+
+  <!-- 3. Persistence & Workers -->
+  <g transform="translate(810, 180)">
+    <!-- PostgreSQL -->
+    <rect width="250" height="180" stroke="#444444" fill="#161616" stroke-width="1.5"/>
+    <rect x="0" y="0" width="250" height="32" fill="#222222"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">POSTGRESQL STORAGE</text>
+    <text x="16" y="65" fill="#777777" font-family="monospace" font-size="10">Table: submissions</text>
+    <text x="16" y="85" fill="#555555" font-family="monospace" font-size="10">• id: uuid (PK)</text>
+    <text x="16" y="105" fill="#555555" font-family="monospace" font-size="10">• form_id: uuid (FK)</text>
+    <text x="16" y="125" fill="#555555" font-family="monospace" font-size="10">• payload: jsonb [encrypted]</text>
+    <text x="16" y="145" fill="#555555" font-family="monospace" font-size="10">• created_at: timestamptz</text>
+  </g>
+
+  <g transform="translate(810, 420)">
+    <!-- Worker & Delivery -->
+    <rect width="250" height="180" stroke="#444444" fill="#161616" stroke-width="1.5"/>
+    <rect x="0" y="0" width="250" height="32" fill="#222222"/>
+    <text x="16" y="21" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="bold">NOTIFICATION QUEUE</text>
+    <text x="16" y="65" fill="#777777" font-family="monospace" font-size="10">BullMQ on Redis</text>
+    <text x="16" y="90" fill="#AAAAAA" font-family="monospace" font-size="10">→ SMTP / Resend API</text>
+    <text x="16" y="110" fill="#AAAAAA" font-family="monospace" font-size="10">→ Webhook Outbound HTTP</text>
+    <text x="16" y="130" fill="#AAAAAA" font-family="monospace" font-size="10">→ Discord / Slack Alert</text>
+    <circle cx="20" cy="155" r="3" fill="#444444"/>
+    <text x="32" y="159" fill="#555555" font-family="monospace" font-size="9">Automatic Exponential Backoff</text>
+  </g>
+
+  <!-- Bottom Details -->
+  <line x1="70" y1="700" x2="1130" y2="700" stroke="#292929" stroke-width="1"/>
+  <text x="70" y="730" fill="#555555" font-family="monospace" font-size="10">DEPLOYMENT: DOCKER CONTAINER ON RENDER + VERCEL EDGE</text>
+  <text x="1130" y="730" text-anchor="end" fill="#555555" font-family="monospace" font-size="10">NODE.JS 20 LTS // TYPESCRIPT STRICT</text>
+</svg>

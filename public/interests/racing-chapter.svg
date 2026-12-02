@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#111111"/>
+  <defs>
+    <pattern id="telemetry-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#telemetry-grid)"/>
+
+  <!-- Racing Track Curvature -->
+  <path d="M 120 580 C 300 580, 360 260, 560 260 C 760 260, 780 500, 960 500 C 1040 500, 1100 420, 1120 380" stroke="#333333" stroke-width="24" stroke-linecap="round"/>
+  <!-- Racing Ideal Line -->
+  <path d="M 120 580 C 320 570, 370 270, 560 255 C 750 240, 790 510, 960 490 C 1040 480, 1090 410, 1120 380" stroke="#F3F2EE" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Apex Markers -->
+  <circle cx="560" cy="255" r="8" fill="#111111" stroke="#EAB308" stroke-width="2"/>
+  <text x="560" y="235" text-anchor="middle" fill="#EAB308" font-family="monospace" font-size="10">GEOMETRIC APEX (T3)</text>
+
+  <circle cx="960" cy="490" r="8" fill="#111111" stroke="#84CC16" stroke-width="2"/>
+  <text x="960" y="525" text-anchor="middle" fill="#84CC16" font-family="monospace" font-size="10">FULL THROTTLE ON EXIT</text>
+
+  <!-- Telemetry Graph Sub-panel -->
+  <g transform="translate(100, 600)">
+    <rect width="400" height="120" stroke="#2D2D2D" fill="#141414"/>
+    <text x="16" y="22" fill="#777777" font-family="monospace" font-size="9">TELEMETRY: THROTTLE / BRAKE TRACE</text>
+    
+    <!-- Throttle Trace (Green) -->
+    <path d="M 20 100 L 120 100 L 150 40 L 260 40 L 300 95 L 380 95" stroke="#84CC16" stroke-width="2" fill="none"/>
+    <text x="32" y="50" fill="#84CC16" font-family="monospace" font-size="9">THROTTLE 100%</text>
+
+    <!-- Brake Trace (Red) -->
+    <path d="M 20 98 L 100 98 L 120 30 L 150 98 L 380 98" stroke="#EF4444" stroke-width="2" fill="none"/>
+    <text x="125" y="25" fill="#EF4444" font-family="monospace" font-size="9">TRAIL BRAKE</text>
+  </g>
+
+  <!-- Lateral G-Force Gauge -->
+  <g transform="translate(900, 600)">
+    <rect width="200" height="120" stroke="#2D2D2D" fill="#141414"/>
+    <circle cx="100" cy="65" r="35" stroke="#333333" fill="none"/>
+    <circle cx="100" cy="65" r="2" fill="#777777"/>
+    <circle cx="118" cy="55" r="5" fill="#F3F2EE"/>
+    <text x="100" y="22" text-anchor="middle" fill="#777777" font-family="monospace" font-size="9">G-LOAD: 1.84G LATERAL</text>
+    <text x="100" y="112" text-anchor="middle" fill="#555555" font-family="monospace" font-size="8">SLIP ANGLE OPTIMIZED</text>
+  </g>
+
+  <!-- Labels -->
+  <text x="100" y="100" fill="#444444" font-family="monospace" font-size="11">CHAPTER 03 // SIM RACING &amp; MOTORSPORT</text>
+  <text x="1100" y="100" text-anchor="end" fill="#444444" font-family="monospace" font-size="11">PURSUIT OF THE RACING LINE</text>
+  <text x="100" y="550" fill="#444444" font-family="monospace" font-size="10">VEHICLE DYNAMICS // TELEMETRY ANALYSIS // TRACK CRAFT</text>
+</svg>

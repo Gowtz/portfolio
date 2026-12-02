@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#111111"/>
+  <defs>
+    <pattern id="grid-crkbd" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1C1C1C" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grid-crkbd)"/>
+
+  <rect x="40" y="40" width="1120" height="720" stroke="#2D2D2D" stroke-width="1"/>
+  <text x="70" y="80" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">HARDWARE: CORNE_CRKBD // 42_KEY_SPLIT_MATRIX</text>
+  <text x="1130" y="80" text-anchor="end" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">CONTROLLER: RP2040 // QMK 0.22.0</text>
+
+  <!-- Left Half Matrix Representation -->
+  <g transform="translate(100, 150)">
+    <text x="0" y="0" fill="#AAAAAA" font-family="monospace" font-size="12" font-weight="bold">LEFT HAND // 3x6 MATRIX + 3 THUMB KEYS</text>
+    
+    <!-- Column 0 to 5 -->
+    <!-- Col 0 (Pinky Outer) -->
+    <g transform="translate(0, 40)">
+      <rect x="0" y="40" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="68" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">Tab</text>
+      <rect x="0" y="100" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="128" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">Ctrl</text>
+      <rect x="0" y="160" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="188" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">Shift</text>
+    </g>
+
+    <!-- Col 1 (Pinky) -->
+    <g transform="translate(56, 40)">
+      <rect x="0" y="30" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="58" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">Q</text>
+      <rect x="0" y="90" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="118" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">A</text>
+      <rect x="0" y="150" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="178" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">Z</text>
+    </g>
+
+    <!-- Col 2 (Ring - Staggered Up) -->
+    <g transform="translate(112, 40)">
+      <rect x="0" y="15" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="43" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">W</text>
+      <rect x="0" y="75" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="103" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">S</text>
+      <rect x="0" y="135" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="163" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">X</text>
+    </g>
+
+    <!-- Col 3 (Middle - Highest Stagger) -->
+    <g transform="translate(168, 40)">
+      <rect x="0" y="0" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="28" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">E</text>
+      <rect x="0" y="60" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="88" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">D</text>
+      <rect x="0" y="120" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="148" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">C</text>
+    </g>
+
+    <!-- Col 4 (Index) -->
+    <g transform="translate(224, 40)">
+      <rect x="0" y="15" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="43" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">R</text>
+      <rect x="0" y="75" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="103" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">F</text>
+      <rect x="0" y="135" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="163" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">V</text>
+    </g>
+
+    <!-- Col 5 (Inner Index) -->
+    <g transform="translate(280, 40)">
+      <rect x="0" y="20" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="48" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">T</text>
+      <rect x="0" y="80" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="108" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">G</text>
+      <rect x="0" y="140" width="48" height="48" stroke="#555555" fill="#181818"/>
+      <text x="24" y="168" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="10">B</text>
+    </g>
+
+    <!-- Thumb Cluster -->
+    <g transform="translate(180, 260)">
+      <rect x="0" y="0" width="48" height="48" stroke="#777777" fill="#242424"/>
+      <text x="24" y="28" text-anchor="middle" fill="#84CC16" font-family="monospace" font-size="9">LOWER</text>
+      <rect x="56" y="8" width="48" height="48" stroke="#777777" fill="#242424"/>
+      <text x="80" y="36" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="9">SPACE</text>
+      <rect x="112" y="20" width="48" height="48" stroke="#777777" fill="#242424"/>
+      <text x="136" y="48" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="9">RAISE</text>
+    </g>
+
+    <!-- Controller Board Graphic -->
+    <g transform="translate(345, 40)">
+      <rect width="90" height="200" stroke="#38BDF8" stroke-width="1.5" fill="#14212D"/>
+      <text x="45" y="25" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="9" font-weight="bold">RP2040 MCU</text>
+      <!-- OLED Screen -->
+      <rect x="10" y="40" width="70" height="40" stroke="#555555" fill="#000000"/>
+      <text x="45" y="60" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="8">LYR: 0 BASE</text>
+      <text x="45" y="72" text-anchor="middle" fill="#777777" font-family="monospace" font-size="7">WPM: 104</text>
+      <!-- TRRS Socket -->
+      <rect x="25" y="160" width="40" height="30" stroke="#777777" fill="#222222"/>
+      <text x="45" y="180" text-anchor="middle" fill="#AAAAAA" font-family="monospace" font-size="8">TRRS</text>
+    </g>
+  </g>
+
+  <!-- TRRS Bridge Line -->
+  <path d="M 580 320 C 640 320, 640 320, 700 320" stroke="#EAB308" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="640" y="305" text-anchor="middle" fill="#EAB308" font-family="monospace" font-size="10">UART SERIAL BUS</text>
+
+  <!-- Right Half Summary -->
+  <g transform="translate(710, 150)">
+    <text x="0" y="0" fill="#AAAAAA" font-family="monospace" font-size="12" font-weight="bold">RIGHT HAND // MIRROR MATRIX</text>
+    <rect x="0" y="40" width="380" height="260" stroke="#333333" fill="#161616"/>
+    <text x="24" y="80" fill="#F3F2EE" font-family="monospace" font-size="12">Matrix Architecture:</text>
+    <text x="24" y="110" fill="#777777" font-family="monospace" font-size="10">• 42 Total Keys (21 per side)</text>
+    <text x="24" y="130" fill="#777777" font-family="monospace" font-size="10">• 1N4148 SMD Diodes (Anti-Ghosting)</text>
+    <text x="24" y="150" fill="#777777" font-family="monospace" font-size="10">• Kailh Choc / MX Hotswap Sockets</text>
+    <text x="24" y="170" fill="#777777" font-family="monospace" font-size="10">• Custom Mod-Tap &amp; Tap-Dance Routines</text>
+    <text x="24" y="190" fill="#777777" font-family="monospace" font-size="10">• Dual 128x32 OLED Displays via I2C</text>
+    <text x="24" y="210" fill="#777777" font-family="monospace" font-size="10">• 1000Hz Polling Rate over USB-C</text>
+    <rect x="24" y="235" width="330" height="40" fill="#222222" stroke="#444444"/>
+    <text x="36" y="260" fill="#84CC16" font-family="monospace" font-size="10">FIRMWARE: Custom QMK C Source Compiled to UF2</text>
+  </g>
+
+  <!-- Bottom Technical Legend -->
+  <line x1="70" y1="680" x2="1130" y2="680" stroke="#292929" stroke-width="1"/>
+  <text x="70" y="715" fill="#666666" font-family="monospace" font-size="10">SCHEMATIC REF: CRKBD_V3_RP2040 // COLUMN STAGGERED FORM FACTOR</text>
+  <text x="1130" y="715" text-anchor="end" fill="#666666" font-family="monospace" font-size="10">HAND-SOLDERED // 3D PRINTED HOUSING</text>
+</svg>

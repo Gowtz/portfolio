@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Background Tile -->
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="#111111" stroke="#2D2D2D" stroke-width="12"/>
+
+  <!-- Subtle Technical Grid Lines -->
+  <path d="M128 32V480M384 32V480M32 128H480M32 384H480" stroke="#1C1C1C" stroke-width="4"/>
+
+  <!-- Geometric 'G' Letterform -->
+  <path
+    d="M352 162C326 128 288 112 246 112C162 112 104 176 104 256C104 336 162 400 248 400C318 400 374 358 386 286V252H264"
+    stroke="#F3F2EE"
+    stroke-width="58"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#111111"/>
+  <defs>
+    <pattern id="grid-cad" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1C1C1C" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grid-cad)"/>
+
+  <rect x="40" y="40" width="1120" height="720" stroke="#2D2D2D" stroke-width="1"/>
+  <text x="70" y="80" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">CAD: MECHANICAL_EXPLODED_VIEW // 3D_PRINTED_HOUSING</text>
+  <text x="1130" y="80" text-anchor="end" fill="#777777" font-family="monospace" font-size="12" letter-spacing="2">LAYER: EXPLODED_STACK</text>
+
+  <!-- Exploded layers -->
+  <!-- Layer 1: Keycaps & Switches -->
+  <g transform="translate(200, 140)">
+    <polygon points="100,20 700,20 620,80 20,80" stroke="#777777" fill="#1E1E1E" stroke-width="1.5"/>
+    <text x="720" y="55" fill="#F3F2EE" font-family="monospace" font-size="12">01. PBT Dye-Sub Keycaps &amp; Linear Switches</text>
+  </g>
+
+  <!-- Layer 2: Switch Plate -->
+  <g transform="translate(200, 240)">
+    <polygon points="100,20 700,20 620,80 20,80" stroke="#555555" fill="#1A1A1A" stroke-width="1.5"/>
+    <text x="720" y="55" fill="#AAAAAA" font-family="monospace" font-size="12">02. 1.5mm FR4 Switch Top Plate</text>
+  </g>
+
+  <!-- Layer 3: PCB & Sockets -->
+  <g transform="translate(200, 340)">
+    <polygon points="100,20 700,20 620,80 20,80" stroke="#38BDF8" fill="#14212D" stroke-width="1.5"/>
+    <text x="720" y="55" fill="#38BDF8" font-family="monospace" font-size="12">03. Dual-layer PCB with SMD Diodes &amp; Hotswaps</text>
+  </g>
+
+  <!-- Layer 4: Poron Foam Dampener -->
+  <g transform="translate(200, 440)">
+    <polygon points="100,20 700,20 620,80 20,80" stroke="#444444" fill="#161616" stroke-width="1.5"/>
+    <text x="720" y="55" fill="#777777" font-family="monospace" font-size="12">04. Custom Laser-Cut Poron Acoustic Foam</text>
+  </g>
+
+  <!-- Layer 5: 3D Printed Case Bottom -->
+  <g transform="translate(200, 540)">
+    <polygon points="100,20 700,20 620,80 20,80" stroke="#888888" fill="#222222" stroke-width="1.5"/>
+    <text x="720" y="55" fill="#F3F2EE" font-family="monospace" font-size="12">05. FDM 3D Printed Matte Black Case + M2 Brass Inserts</text>
+  </g>
+
+  <!-- Alignment vertical dashed line -->
+  <line x1="300" y1="160" x2="300" y2="600" stroke="#444444" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <circle cx="300" cy="160" r="4" fill="#666666"/>
+  <circle cx="300" cy="600" r="4" fill="#666666"/>
+
+  <line x1="700" y1="160" x2="700" y2="600" stroke="#444444" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <circle cx="700" cy="160" r="4" fill="#666666"/>
+  <circle cx="700" cy="600" r="4" fill="#666666"/>
+</svg>

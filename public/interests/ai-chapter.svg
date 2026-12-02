@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#111111"/>
+  <defs>
+    <radialGradient id="ai-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#242424" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="600" cy="400" r="360" fill="url(#ai-glow)"/>
+
+  <!-- Neural / Vector Rings -->
+  <circle cx="600" cy="400" r="280" stroke="#222222" stroke-width="1"/>
+  <circle cx="600" cy="400" r="220" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="6 6"/>
+  <circle cx="600" cy="400" r="160" stroke="#383838" stroke-width="1"/>
+  <circle cx="600" cy="400" r="100" stroke="#555555" stroke-width="1.5"/>
+
+  <!-- Crosshairs and Technical Marks -->
+  <line x1="200" y1="400" x2="1000" y2="400" stroke="#222222" stroke-width="1"/>
+  <line x1="600" y1="100" x2="600" y2="700" stroke="#222222" stroke-width="1"/>
+
+  <!-- Node points -->
+  <circle cx="600" cy="400" r="8" fill="#F3F2EE"/>
+  <circle cx="440" cy="400" r="5" fill="#8E8D88"/>
+  <circle cx="760" cy="400" r="5" fill="#8E8D88"/>
+  <circle cx="600" cy="240" r="5" fill="#8E8D88"/>
+  <circle cx="600" cy="560" r="5" fill="#8E8D88"/>
+  <circle cx="487" cy="287" r="4" fill="#666666"/>
+  <circle cx="713" cy="287" r="4" fill="#666666"/>
+  <circle cx="487" cy="513" r="4" fill="#666666"/>
+  <circle cx="713" cy="513" r="4" fill="#666666"/>
+
+  <!-- Labels -->
+  <text x="600" y="380" text-anchor="middle" fill="#F3F2EE" font-family="monospace" font-size="12" letter-spacing="3">INFERENCE CORE</text>
+  <text x="600" y="430" text-anchor="middle" fill="#777777" font-family="monospace" font-size="10">LOCAL_LLM // ZERO_DRIFT</text>
+  
+  <text x="100" y="100" fill="#444444" font-family="monospace" font-size="11">CHAPTER 01 // ARTIFICIAL INTELLIGENCE</text>
+  <text x="1100" y="100" text-anchor="end" fill="#444444" font-family="monospace" font-size="11">LATENCY: DETERMINISTIC</text>
+  <text x="100" y="740" fill="#444444" font-family="monospace" font-size="10">OLLAMA // AGENTS // QUANTIZED WEIGHTS</text>
+</svg>
