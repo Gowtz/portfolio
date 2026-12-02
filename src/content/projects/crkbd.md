@@ -23,8 +23,6 @@ images:
   - src: "/projects/crkbd/assembly.svg"
     alt: "Hand-wiring and 3D Printed Case Cross-Section"
     caption: "Layered CAD model of enclosure, plate, and TRRS interconnect."
-links:
-  github: "https://github.com/gowtz/crkbd-qmk-config"
 caseStudy:
   problem: "Traditional staggered keyboards cause unnatural wrist pronation and ulnar deviation, leading to repetitive strain during extended coding sessions. Pre-built ergonomic keyboards are bulky and lack customizability."
   idea: "Build an ultra-compact split ergonomic keyboard (Corne / CRKBD form factor) with 42 keys, custom per-layer keymaps, OLED status readouts, and an optimized 3D-printed case."
